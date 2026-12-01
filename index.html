@@ -59,10 +59,8 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Ocultar contenido principal hasta validar token */
     #appContent { display: none; }
 
-    /* Ondas decorativas superiores e inferiores estilo Zerimar */
     .wave-top {
       position: absolute; top: 0; left: 0; width: 100%; height: 220px;
       pointer-events: none; z-index: 0; overflow: hidden;
@@ -196,11 +194,12 @@
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--green-dark); color: var(--white); text-decoration: none;
       font-size: 0.82rem; font-weight: 700; padding: 8px 14px; border-radius: 999px;
+      border: none; cursor: pointer;
     }
     .btn-action.wa { background: #16a34a; }
 
     .search-dock {
-      width: 100%; max-width: 780px; background: var(--white);
+      width: 100%; max-width: 720px; background: var(--white);
       border: 2.5px solid var(--green-dark); border-radius: 999px;
       padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 10px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.18);
@@ -209,6 +208,82 @@
     .send-circle {
       width: 42px; height: 42px; border-radius: 50%; background: var(--green-dark); color: var(--white);
       border: none; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    /* CHAT FLOTANTE DE IA ZERIMAR */
+    .ai-fab {
+      position: fixed; bottom: 124px; right: 22px; z-index: 90;
+      background: var(--green-dark); color: var(--white);
+      border: 3px solid var(--yellow); border-radius: 999px;
+      padding: 10px 18px; display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(11, 94, 46, 0.35);
+      transition: transform 0.2s;
+    }
+    .ai-fab:hover { transform: scale(1.04); }
+    .ai-fab-badge {
+      background: var(--yellow); color: var(--green-dark);
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 1.1rem;
+    }
+
+    .ai-chat-window {
+      position: fixed; bottom: 182px; right: 22px; z-index: 95;
+      width: 360px; max-width: calc(100vw - 32px); height: 460px; max-height: calc(100vh - 210px);
+      background: var(--white); border: 3px solid var(--green-dark);
+      border-radius: 22px; box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .ai-chat-window.open { display: flex; }
+
+    .ai-chat-header {
+      background: var(--green-dark); color: var(--white);
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .ai-chat-title { display: flex; align-items: center; gap: 10px; }
+    .ai-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--yellow); color: var(--green-dark);
+      display: grid; place-items: center; font-weight: 900; font-size: 1.1rem;
+    }
+    .ai-chat-title h4 { font-size: 0.94rem; line-height: 1.1; }
+    .ai-chat-title small { color: var(--yellow-bright); font-size: 0.74rem; }
+    .ai-close {
+      background: rgba(255,255,255,0.15); border: none; color: var(--white);
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 900;
+    }
+
+    .ai-messages {
+      flex: 1; padding: 14px; overflow-y: auto; background: #f7faf8;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      max-width: 84%; padding: 10px 13px; border-radius: 16px;
+      font-size: 0.88rem; line-height: 1.45; word-wrap: break-word;
+    }
+    .msg.bot {
+      align-self: flex-start; background: var(--white); color: var(--text-dark);
+      border: 1.5px solid #d5e5da; border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end; background: var(--green-dark); color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-input-area {
+      padding: 10px; background: var(--white); border-top: 1.5px solid #e2ece5;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .ai-input-area input {
+      flex: 1; border: 1.5px solid #cbd9cf; border-radius: 999px;
+      padding: 8px 14px; font-size: 0.88rem; outline: none;
+    }
+    .ai-input-area input:focus { border-color: var(--green-dark); }
+    .ai-send-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--green-dark); color: var(--yellow);
+      border: none; cursor: pointer; font-weight: 900; display: grid; place-items: center;
     }
 
     .admin-section { display: none; }
@@ -221,7 +296,7 @@
 </head>
 <body>
 
-  <!-- PANTALLA DE SEGURIDAD / VALIDACIÓN DE ENLACE ÚNICO -->
+  <!-- PANTALLA DE SEGURIDAD -->
   <div id="authGate">
     <div class="gate-card" id="gateBox">
       <div class="gate-icon">🔒</div>
@@ -231,7 +306,7 @@
     </div>
   </div>
 
-  <!-- CONTENIDO DEL PORTAL (Solo se muestra si el token es válido) -->
+  <!-- CONTENIDO DEL PORTAL -->
   <div id="appContent">
     <svg class="wave-top" viewBox="0 0 1440 220" preserveAspectRatio="none">
       <path fill="#facc15" d="M0,0 L260,0 C190,95 90,145 0,175 Z"></path>
@@ -268,7 +343,7 @@
           </div>
 
           <p class="hero-sub">
-            Hola, soy tu asistente de Recursos Humanos. Esta sesión es de uso único; consulta tus dudas aquí antes de cerrar la ventana.
+            Hola, soy tu asistente de Recursos Humanos. Consulta las preguntas frecuentes o abre el chat con IA en la esquina inferior derecha para dudas específicas.
           </p>
         </div>
 
@@ -313,7 +388,7 @@
       <div class="admin-card">
         <h3 style="color:var(--green-dark);margin-bottom:8px;">Procedimiento de Gestión de Consultas — Zerimar (POE-RRHH-01)</h3>
         <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:10px;">
-          Control de accesos mediante tokens de un solo uso + Correo <strong>recursoshumanos@zerimar.com.ec</strong> + WhatsApp <strong>+593 98 906 0879</strong>.
+          Control de accesos mediante tokens de un solo uso + Asistente IA Gemini + Correo <strong>recursoshumanos@zerimar.com.ec</strong> + WhatsApp <strong>+593 98 906 0879</strong>.
         </p>
         <table>
           <thead><tr><th>Categoría</th><th>Atajo WA (/)</th><th>Nivel</th><th>SLA Máximo</th></tr></thead>
@@ -322,8 +397,8 @@
             <tr><td><strong>2. Permisos, vacaciones y ausencias</strong></td><td><code>/vacaciones</code>, <code>/permiso</code></td><td>Nivel 2</td><td>24h hábiles</td></tr>
             <tr><td><strong>3. Horarios y marcaciones</strong></td><td><code>/horario</code>, <code>/marcacion</code></td><td>Nivel 1 / 2</td><td>Inmediato / 2h</td></tr>
             <tr><td><strong>4. Certificados y documentos</strong></td><td><code>/certlaboral</code></td><td>Nivel 2</td><td>24h a 48h hábiles</td></tr>
-            <tr><td><strong>5. Uniformes y equipos</strong></td><td><code>/uniforme</code>, <code>/epp</code></td><td>Urgente (EPP)</td><td>less than 30 min / 24h</td></tr>
-            <tr><td><strong>6. Beneficios y bienestar</strong></td><td><code>/beneficios</code>, <code>/accidente</code></td><td>Nivel 1 / Urgente</td><td>Inmediato / less than 30 min</td></tr>
+            <tr><td><strong>5. Uniformes y equipos</strong></td><td><code>/uniforme</code>, <code>/epp</code></td><td>Urgente (EPP)</td><td>&lt; 30 min / 24h</td></tr>
+            <tr><td><strong>6. Beneficios y bienestar</strong></td><td><code>/beneficios</code>, <code>/accidente</code></td><td>Nivel 1 / Urgente</td><td>Inmediato / &lt; 30 min</td></tr>
             <tr><td><strong>7. Renuncias y liquidaciones</strong></td><td><code>/renuncia</code>, <code>/finiquito</code></td><td>Nivel 2</td><td>15 días (Ley)</td></tr>
             <tr><td><strong>8. Vacantes y atención personalizada</strong></td><td><code>/vacantes</code>, <code>/asesor</code></td><td>Nivel 1 / 2</td><td>Automático / 2h</td></tr>
           </tbody>
@@ -331,20 +406,70 @@
       </div>
     </section>
 
+    <!-- BOTÓN Y VENTANA FLOTANTE DEL CHAT IA -->
+    <button class="ai-fab" onclick="toggleAiChat()" title="Abrir Asistente IA Zerimar">
+      <span class="ai-fab-badge">🤖</span>
+      <span>Asistente IA RRHH</span>
+    </button>
+
+    <div class="ai-chat-window" id="aiChatWindow">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <div class="ai-avatar">🤖</div>
+          <div>
+            <h4>Asistente IA Zerimar</h4>
+            <small>Consultas generales y normativa laboral</small>
+          </div>
+        </div>
+        <button class="ai-close" onclick="toggleAiChat()">✕</button>
+      </div>
+
+      <div class="ai-messages" id="aiMessages">
+        <div class="msg bot">
+          ¡Hola! Soy el asistente con Inteligencia Artificial de <strong>Recursos Humanos Zerimar</strong>. ¿Tienes alguna duda que no esté en la lista? Escríbela aquí abajo.
+        </div>
+      </div>
+
+      <div class="ai-input-area">
+        <input type="text" id="aiInput" placeholder="Pregunta algo a la IA..." onkeydown="if(event.key==='Enter') sendAiQuestion()" />
+        <button class="ai-send-btn" onclick="sendAiQuestion()">➤</button>
+      </div>
+    </div>
+
     <div class="wave-bottom">
       <div class="search-dock">
-        <span style="color:var(--green-dark);font-size:1.25rem;">💬</span>
-        <input type="text" id="searchInput" placeholder="Escribe tu pregunta aquí..." oninput="filterBySearch()" onkeydown="if(event.key==='Enter') filterBySearch()" />
+        <span style="color:var(--green-dark);font-size:1.25rem;">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar en las 34 preguntas frecuentes..." oninput="filterBySearch()" onkeydown="if(event.key==='Enter') filterBySearch()" />
         <button class="send-circle" onclick="filterBySearch()">➤</button>
       </div>
     </div>
   </div>
 
   <script>
-    // PEGA AQUÍ LA URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT:
+    // URL DE TU APLICACIÓN WEB DE GOOGLE APPS SCRIPT:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7plEUXZObE0jxkb1h3AeYfvKM-dk_kyI1JiYfwhdG9ejXXCyuYf6P6Soh3bZCIlc0tg/exec";
     const WA_NUMBER = "593989060879";
     const HR_EMAIL = "recursoshumanos@zerimar.com.ec";
+
+    // Petición JSONP (sin bloqueos CORS en ningún navegador)
+    function callAppsScript(queryString) {
+      return new Promise((resolve, reject) => {
+        const cbName = "zrmCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        window[cbName] = function(data) {
+          delete window[cbName];
+          script.remove();
+          resolve(data);
+        };
+        const script = document.createElement("script");
+        script.src = `${SCRIPT_URL}?${queryString}&callback=${cbName}`;
+        script.onerror = function() {
+          delete window[cbName];
+          script.remove();
+          reject(new Error("Error de conexión"));
+        };
+        document.body.appendChild(script);
+      });
+    }
 
     async function validateAccessToken() {
       const params = new URLSearchParams(window.location.search);
@@ -356,16 +481,14 @@
       }
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?token=${encodeURIComponent(token)}`);
-        const result = await res.json();
-
-        if (result.valid) {
+        const result = await callAppsScript(`action=validate&token=${encodeURIComponent(token)}`);
+        if (result && result.valid) {
           document.getElementById("authGate").style.display = "none";
           document.getElementById("appContent").style.display = "block";
           renderPills();
           renderFaqs();
         } else {
-          denyAccess(result.message || "Este enlace ya fue utilizado o ha expirado. Solicita uno nuevo a Recursos Humanos.");
+          denyAccess((result && result.message) || "Este enlace ya fue utilizado o ha expirado. Solicita uno nuevo a Recursos Humanos.");
         }
       } catch (err) {
         denyAccess("No se pudo verificar tu enlace de acceso en este momento. Contacta a Recursos Humanos por WhatsApp.");
@@ -381,6 +504,51 @@
           💬 Solicitar enlace nuevo por WhatsApp
         </a>
       `;
+    }
+
+    // Funciones del Chat Flotante IA
+    function toggleAiChat() {
+      const win = document.getElementById("aiChatWindow");
+      win.classList.toggle("open");
+      if (win.classList.contains("open")) {
+        document.getElementById("aiInput").focus();
+      }
+    }
+
+    function openAiWithQuery(prefillText) {
+      const win = document.getElementById("aiChatWindow");
+      win.classList.add("open");
+      const input = document.getElementById("aiInput");
+      input.value = prefillText;
+      sendAiQuestion();
+    }
+
+    async function sendAiQuestion() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById("aiMessages");
+      box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+
+      const typingId = "typing_" + Date.now();
+      box.innerHTML += `<div class="msg bot" id="${typingId}"><em>Pensando respuesta...</em></div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await callAppsScript(`action=chat&q=${encodeURIComponent(text)}`);
+        const reply = (res && res.reply) ? res.reply : "No pude generar una respuesta. Escríbenos al +593 98 906 0879.";
+        document.getElementById(typingId).innerHTML = escapeHtml(reply).replace(/\n/g, "<br/>");
+      } catch (e) {
+        document.getElementById(typingId).innerHTML = "Error de conexión con la IA. Contáctanos al +593 98 906 0879.";
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     const categoriesData = [
@@ -456,7 +624,8 @@
     }
 
     function renderFaqs() {
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const rawQuery = document.getElementById("searchInput").value.trim();
+      const query = rawQuery.toLowerCase();
       const listEl = document.getElementById("faqList");
       const titleEl = document.getElementById("panelTitle");
 
@@ -466,11 +635,18 @@
         return matchCat && matchText;
       });
 
-      titleEl.textContent = query ? `Resultados para "${query}" (${filtered.length})` :
+      titleEl.textContent = query ? `Resultados para "${rawQuery}" (${filtered.length})` :
         (activeCategory === "all" ? `Todas las preguntas frecuentes (${filtered.length})` : `${activeCategory} (${filtered.length} preguntas)`);
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center;padding:20px;"><p style="font-weight:700;margin-bottom:10px;">No encontramos esa consulta. Escríbenos por WhatsApp:</p><a class="btn-action wa" href="https://wa.me/${WA_NUMBER}" target="_blank">💬 Contactar RRHH (+593 98 906 0879)</a></div>`;
+        listEl.innerHTML = `
+          <div style="text-align:center;padding:20px;">
+            <p style="font-weight:700;margin-bottom:12px;">No encontramos esa consulta en la lista fija. ¡Pregúntale a nuestra Inteligencia Artificial!</p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn-action" onclick="openAiWithQuery('${escapeHtml(rawQuery)}')">🤖 Preguntar a la IA de Zerimar</button>
+              <a class="btn-action wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(rawQuery)}" target="_blank">💬 WhatsApp RRHH</a>
+            </div>
+          </div>`;
         return;
       }
 
