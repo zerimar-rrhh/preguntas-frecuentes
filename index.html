@@ -694,12 +694,12 @@
           <button class="faq-q" onclick="document.getElementById('item-${idx}').classList.toggle('open')">
             <span>${item.q}</span><span class="faq-chevron">+</span>
           </button>
-          
-<div class="action-links">
-  ${item.btnText ? `<a class="btn-action ${item.btnUrl.includes('wa.me') ? 'wa' : ''}" href="${item.btnUrl}" target="_blank">${item.btnText}</a>` : ""}
-  ${item.cat !== "Vacantes y atención personalizada" ? `<a class="btn-action wa" href="https://wa.me/${WA_NUMBER}?text=Hola%20RRHH%20Zerimar,%20consult%C3%A9%20sobre:%20${encodeURIComponent(item.q)}" target="_blank">¿Más dudas? WhatsApp RRHH</a>` : ""}
-</div>
-
+          <div class="faq-a">
+            <p>${item.a}</p>
+            <div class="action-links">
+              ${item.btnText ? `<a class="btn-action ${item.btnUrl.includes('wa.me') ? 'wa' : ''}" href="${item.btnUrl}" target="_blank">${item.btnText}</a>` : ""}
+              ${item.cat !== "Vacantes y atención personalizada" ? `<a class="btn-action wa" href="https://wa.me/${WA_NUMBER}?text=Hola%20RRHH%20Zerimar,%20consult%C3%A9%20sobre:%20${encodeURIComponent(item.q)}" target="_blank">¿Más dudas? WhatsApp RRHH</a>` : ""}
+            </div>
           </div>
         </div>
       `).join("");
