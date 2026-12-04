@@ -168,10 +168,6 @@
       padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px solid var(--green-light);
     }
     .qa-panel-header h3 { font-size: 1.08rem; color: var(--green-dark); font-weight: 800; }
-    .show-all-btn {
-      background: var(--green-light); color: var(--green-dark);
-      border: none; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
 
     .faq-item { border: 1.5px solid #dce8df; border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
     .faq-item.open { border-color: var(--green-dark); background: #f9fcf9; }
@@ -292,27 +288,26 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
     th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
     th { background: var(--green-light); color: var(--green-dark); }
-        /* Enlaces del chat IA */
+
+    /* Enlaces del chat IA */
     .chat-link {
       color: #2563eb !important;
       text-decoration: underline !important;
       font-weight: 600;
       cursor: pointer;
     }
-
     .chat-link:hover {
       color: #1d4ed8 !important;
     }
     .chat-email {
-  color: #dc2626 !important;
-  text-decoration: underline !important;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.chat-email:hover {
-  color: #991b1b !important;
-}
+      color: #dc2626 !important;
+      text-decoration: underline !important;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-email:hover {
+      color: #991b1b !important;
+    }
   </style>
 </head>
 <body>
@@ -398,8 +393,7 @@
 
       <section class="qa-panel" id="qaPanel">
         <div class="qa-panel-header">
-          <h3 id="panelTitle">Todas las preguntas frecuentes (34)</h3>
-          
+          <h3 id="panelTitle">Preguntas frecuentes</h3>
         </div>
         <div id="faqList"></div>
       </section>
@@ -460,7 +454,7 @@
     <div class="wave-bottom">
       <div class="search-dock">
         <span style="color:var(--green-dark);font-size:1.25rem;">🔍</span>
-        <input type="text" id="searchInput" placeholder="Buscar en las 34 preguntas frecuentes..." oninput="filterBySearch()" onkeydown="if(event.key==='Enter') filterBySearch()" />
+        <input type="text" id="searchInput" placeholder="Buscar en las preguntas frecuentes..." oninput="filterBySearch()" onkeydown="if(event.key==='Enter') filterBySearch()" />
         <button class="send-circle" onclick="filterBySearch()">➤</button>
       </div>
     </div>
@@ -561,8 +555,8 @@
       try {
         const res = await callAppsScript(`action=chat&q=${encodeURIComponent(text)}`);
         const reply = (res && res.reply) ? res.reply : "No pude generar una respuesta. Escríbenos al +593 98 906 0879.";
-        
-                let formattedReply = reply;
+
+        let formattedReply = reply;
 
         // Limpiar caracteres de formato que Gemini puede enviar literalmente
         formattedReply = formattedReply.replace(/\\\*/g, "*");
@@ -615,36 +609,29 @@
     ];
 
     const faqs = [
-      { cat: "Pagos y remuneraciones", q: "¿Cuándo se realiza el pago de sueldos?", a: "El anticipo quincenal se acredita el día 15 y el sueldo mensual el último día hábil de cada mes en tu cuenta bancaria registrada." },
-      { cat: "Pagos y remuneraciones", q: "¿Cómo puedo solicitar mi rol de pagos?", a: "Los roles de pago se envían automáticamente a tu correo electrónico registrado dentro de las 48 horas posteriores al pago. Si no lo recibiste, solicítalo indicando el mes." },
+      { cat: "Pagos y remuneraciones", q: "¿Cuándo se realiza el pago de sueldos?", a: "El sueldo se acredita el día 15 de cada mes en tu cuenta bancaria registrada." },
+      { cat: "Pagos y remuneraciones", q: "¿Cómo puedo solicitar mi rol de pagos?", a: "Solicítalo directamente en el área de Recursos Humanos." },
       { cat: "Pagos y remuneraciones", q: "¿Cómo consulto mis horas extras?", a: "El detalle de horas suplementarias y extraordinarias aprobadas por tu supervisor aparece desglosado en tu rol de pagos mensual." },
       { cat: "Pagos y remuneraciones", q: "¿Con quién reviso un descuento de mi sueldo?", a: "Puedes revisarlo directamente con el área de Nómina de Recursos Humanos dentro de los 5 días posteriores al pago presentando tu rol." },
       { cat: "Pagos y remuneraciones", q: "¿Cómo consulto el pago de décimos?", a: "Si no los tienes mensualizados, el décimo tercer sueldo se paga hasta el 24 de diciembre y el décimo cuarto sueldo según el cronograma legal vigente." },
-      { cat: "Permisos, vacaciones y ausencias", q: "¿Cómo solicito vacaciones?", a: "Debes contar con la autorización previa de tu jefe directo y presentar tu solicitud formal en Recursos Humanos con al menos 15 días de anticipación." },
-      { cat: "Permisos, vacaciones y ausencias", q: "¿Cuántos días de vacaciones tengo disponibles?", a: "Puedes verificar tu saldo acumulado en tu último rol de pagos o consultarlo directamente en Recursos Humanos indicando tu número de cédula." },
-      { cat: "Permisos, vacaciones y ausencias", q: "¿Cómo solicito un permiso personal?", a: "Coordina primero con tu jefe inmediato y registra el formato de permiso en Recursos Humanos con al menos 24 horas de anticipación." },
+      { cat: "Permisos, vacaciones y ausencias", q: "¿Cómo solicito vacaciones?", a: "Presenta tu solicitud formal en Recursos Humanos con al menos 15 días de anticipación y como requisito haber cumplido un año." },
+      { cat: "Permisos, vacaciones y ausencias", q: "¿Cómo solicito un permiso personal?", a: "Coordina primero con tu jefe inmediato y entrega el oficio de permiso en Recursos Humanos con al menos 24 horas de anticipación." },
       { cat: "Permisos, vacaciones y ausencias", q: "¿Cómo justifico una falta o atraso?", a: "Notifica a tu supervisor el mismo día y entrega el documento de respaldo (certificado médico o calamidad) en Recursos Humanos dentro de las 24 horas siguientes." },
-      { cat: "Permisos, vacaciones y ausencias", q: "¿Dónde presento un certificado médico?", a: "Entrégalo en físico en Recursos Humanos o envíalo escaneado a recursoshumanos@zerimar.com.ec. Si el reposo supera los 3 días, requiere validación del IESS.", btnText: "Enviar certificado por correo", btnUrl: `mailto:${HR_EMAIL}?subject=Entrega%20Certificado%20Medico` },
-      { cat: "Horarios y marcaciones", q: "¿Cómo consulto mi horario de trabajo?", a: "Tu horario asignado consta en tu contrato laboral y en el cronograma semanal publicado por tu jefe de área." },
+      { cat: "Permisos, vacaciones y ausencias", q: "¿Dónde presento un certificado médico?", a: "Entrégalo en físico en Recursos Humanos validado por el IESS." },
       { cat: "Horarios y marcaciones", q: "¿Qué hago si olvidé marcar mi entrada o salida?", a: "Informa el mismo día a tu supervisor directo para que valide tu asistencia y envíe la novedad a Recursos Humanos antes del cierre de nómina." },
       { cat: "Horarios y marcaciones", q: "¿Cómo reporto un error en mis marcaciones?", a: "Comunícalo a Recursos Humanos indicando la fecha y hora exacta de la novedad junto con el visto bueno de tu jefe inmediato." },
       { cat: "Horarios y marcaciones", q: "¿Cómo solicito un cambio de turno?", a: "Todo cambio de turno debe ser solicitado y aprobado por tu jefe directo con al menos 48 horas de anticipación." },
-      { cat: "Horarios y marcaciones", q: "¿A quién informo si voy a llegar tarde?", a: "Debes avisar de inmediato a tu jefe o supervisor directo antes del inicio de tu jornada laboral." },
       { cat: "Certificados y documentos", q: "¿Cómo solicito un certificado laboral?", a: "Solicítalo indicando tu nombre completo, número de cédula y si lo requieres con o sin remuneración. Tiempo de entrega: 24 horas hábiles.", btnText: "Solicitar certificado por correo", btnUrl: `mailto:${HR_EMAIL}?subject=Solicitud%20Certificado%20Laboral` },
-      { cat: "Certificados y documentos", q: "¿Cómo pido un certificado de ingresos y retenciones?", a: "Envía tu solicitud especificando el año fiscal requerido; se entrega firmado digitalmente en máximo 48 horas hábiles." },
-      { cat: "Certificados y documentos", q: "¿Cómo actualizo mis datos personales o cargas familiares?", a: "Envía los respaldos actualizados (planilla de servicio básico, partida de nacimiento o acta) a recursoshumanos@zerimar.com.ec.", btnText: "Enviar actualización de datos", btnUrl: `mailto:${HR_EMAIL}?subject=Actualizacion%20Datos%20Personales` },
-      { cat: "Certificados y documentos", q: "¿Cómo solicito una copia de mi contrato de trabajo?", a: "Requiérela indicando tu número de cédula; la copia digital se enviará a tu correo personal en máximo 24 horas hábiles." },
-      { cat: "Uniformes y equipos", q: "¿Cómo solicito un uniforme?", a: "La dotación inicial se entrega al ingreso y las reposiciones periódicas se gestionan en Recursos Humanos / Bodega según el cronograma anual." },
+      { cat: "Certificados y documentos", q: "¿Cómo actualizo mis datos personales o cargas familiares?", a: "Entregar a RR. HH los respaldos actualizados (partida de nacimiento o cédula)." },
       { cat: "Uniformes y equipos", q: "¿Qué hago si mi uniforme está deteriorado?", a: "Acércate a Recursos Humanos entregando la prenda deteriorada para evaluar y autorizar su reposición inmediata." },
       { cat: "Uniformes y equipos", q: "¿A quién reporto la pérdida de una credencial?", a: "Repórtalo de inmediato a Recursos Humanos para dar de baja la credencial extraviada y gestionar la emisión de un duplicado." },
       { cat: "Uniformes y equipos", q: "¿Cómo solicito equipos de protección personal (EPP)?", a: "Solicítalos directamente con tu supervisor de área o el responsable de Seguridad y Salud Ocupacional antes de iniciar tus labores." },
-      { cat: "Beneficios y bienestar", q: "¿Cómo consulto mis beneficios laborales?", a: "Puedes revisar el detalle de beneficios corporativos en la cartelera interna de Recursos Humanos o consultarlo directamente por nuestro WhatsApp." },
-      { cat: "Beneficios y bienestar", q: "¿Cómo solicito información sobre descuentos del comisariato?", a: "Consulta los convenios vigentes, cupos y fechas de corte directamente con el área de Bienestar / Recursos Humanos." },
-      { cat: "Beneficios y bienestar", q: "¿Cómo reporto un accidente de trabajo?", a: "Reporta de inmediato a tu supervisor y a Seguridad Ocupacional para recibir atención médica urgente y realizar el aviso al IESS dentro de las 48 horas." },
+      { cat: "Beneficios y bienestar", q: "¿Cómo solicito información sobre descuentos del comisariato?", a: "Consulta los convenios vigentes, cupos y fechas de corte directamente con el área de Recursos Humanos." },
+      { cat: "Beneficios y bienestar", q: "¿Cómo reporto un accidente de trabajo?", a: "Reporta de inmediato a tu supervisor y a Seguridad Ocupacional para recibir atención médica urgente." },
       { cat: "Beneficios y bienestar", q: "¿Cómo solicito atención por una situación laboral?", a: "Puedes agendar una atención privada con Recursos Humanos escribiendo directamente a nuestro canal oficial de WhatsApp." },
       { cat: "Renuncias y liquidaciones", q: "¿Cómo presento mi renuncia voluntaria?", a: "Debes presentar una carta formal firmada dirigida a Recursos Humanos con al menos 15 días de anticipación, comunicándolo previamente a tu jefe directo." },
       { cat: "Renuncias y liquidaciones", q: "¿En qué plazo se paga mi liquidación de haberes?", a: "Conforme a la normativa laboral vigente, el cálculo y pago del acta de finiquito se realizan dentro de los 15 días posteriores a tu fecha de salida." },
-      { cat: "Renuncias y liquidaciones", q: "¿Qué debo entregar para firmar mi paz y salvo?", a: "Debes devolver tu credencial institucional, uniformes, equipos de protección (EPP) y cualquier herramienta o equipo asignado." },
+      { cat: "Renuncias y liquidaciones", q: "¿Qué debo entregar a la empresa después de presentar mi renuncia?", a: "Debes devolver tu credencial institucional, uniformes, equipos de protección (EPP) y cualquier herramienta o equipo asignado." },
       { cat: "Renuncias y liquidaciones", q: "¿Cuándo recibo mi acta de finiquito y certificado de salida?", a: "Una vez completado el paz y salvo y legalizada el acta en el Ministerio del Trabajo (SUT), se te entrega copia junto con tu certificado laboral." },
       { cat: "Vacantes y atención personalizada", q: "¿Cómo envío mi hoja de vida para una vacante de trabajo?", a: "Si buscas una vacante en Zerimar, envía tu hoja de vida actualizada en formato PDF al correo recursoshumanos@zerimar.com.ec indicando el cargo al que postulas.", btnText: "Enviar Hoja de Vida (Zerimar)", btnUrl: `mailto:${HR_EMAIL}?subject=Postulacion%20Laboral%20-%20Zerimar` },
       { cat: "Vacantes y atención personalizada", q: "Necesito hablar con Recursos Humanos.", a: "Si tu consulta no fue resuelta en esta página, contáctanos directamente por WhatsApp al +593 98 906 0879 para brindarte atención personalizada.", btnText: "Escribir por WhatsApp (+593 98 906 0879)", btnUrl: `https://wa.me/${WA_NUMBER}?text=Hola%20RRHH%20Zerimar,%20necesito%20ayuda%20con%20una%20consulta.` },
