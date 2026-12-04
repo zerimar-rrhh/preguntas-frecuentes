@@ -608,6 +608,33 @@
     }
 
     // Funciones del Chat Flotante IA
+    
+// ANIMACIÓN DEL ROBOT ZERIMAR
+function animateZerimarBot() {
+  const bot = document.getElementById("zerimarBot");
+
+  if (!bot || bot.classList.contains("waving")) return;
+
+  bot.classList.remove("waving");
+
+  // Reiniciar animación
+  void bot.offsetWidth;
+
+  bot.classList.add("waving");
+
+  setTimeout(() => {
+    bot.classList.remove("waving");
+  }, 2000);
+}
+
+// Permitir activar la animación con Enter o espacio
+document.getElementById("zerimarBot").addEventListener("keydown", function(event) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    animateZerimarBot();
+  }
+});
+
     function toggleAiChat() {
       const win = document.getElementById("aiChatWindow");
       win.classList.toggle("open");
