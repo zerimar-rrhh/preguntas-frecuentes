@@ -554,6 +554,8 @@
         document.getElementById(typingId).innerHTML = escapeHtml(reply)
   .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link">$1</a>')
+  .replace(/\+593\s*98\s*906\s*0879/g,
+    '<a href="https://wa.me/593989060879" target="_blank" rel="noopener noreferrer" class="chat-link">+593 98 906 0879</a>')
   .replace(/\n/g, "<br/>");
       } catch (e) {
         document.getElementById(typingId).innerHTML = "Error de conexión con la IA. Contáctanos al +593 98 906 0879.";
