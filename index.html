@@ -77,9 +77,10 @@
       box-shadow: 0 -6px 24px rgba(11, 94, 46, 0.22);
     }
 
+    /* Oculta por defecto para trabajadores; visible solo con &admin=1 */
     .admin-bar {
       position: relative; z-index: 10;
-      display: flex; justify-content: flex-end; gap: 8px;
+      display: none; justify-content: flex-end; gap: 8px;
       max-width: 980px; margin: 0 auto; padding: 12px 16px 0;
     }
     .mode-btn {
@@ -92,7 +93,7 @@
     }
     .mode-btn.active, .mode-btn:hover { background: var(--green-dark); color: var(--white); }
 
-    .container { position: relative; z-index: 5; max-width: 940px; margin: 0 auto; padding: 10px 18px 24px; }
+    .container { position: relative; z-index: 5; max-width: 940px; margin: 0 auto; padding: 18px 18px 24px; }
 
     .hero { display: grid; grid-template-columns: 1fr 220px; align-items: center; gap: 16px; margin-bottom: 18px; }
     @media (max-width: 760px) {
@@ -383,7 +384,7 @@
       <path fill="#0b5e2e" d="M0,0 L210,0 C150,80 70,120 0,145 Z"></path>
     </svg>
 
-    <div class="admin-bar">
+    <div class="admin-bar" id="adminBar">
       <button class="mode-btn active" id="btnWorkerView" onclick="toggleMode('worker')">Vista Trabajador</button>
       <button class="mode-btn" id="btnAdminView" onclick="toggleMode('admin')">Gestión RRHH (SLA & KPIs)</button>
     </div>
@@ -574,6 +575,7 @@
     async function validateAccessToken() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get("token");
+      const isAdmin = params.get("admin") === "1";
 
       if (!token) {
         denyAccess("Este portal es privado. Necesitas un enlace único proporcionado por Recursos Humanos Zerimar para ingresar.");
@@ -585,9 +587,13 @@
         if (result && result.valid) {
           document.getElementById("authGate").style.display = "none";
           document.getElementById("appContent").style.display = "block";
+
+          if (isAdmin) {
+            document.getElementById("adminBar").style.display = "flex";
+          }
+
           renderPills();
           renderFaqs();
-          // Saludo automático al ingresar al portal
           setTimeout(animateZerimarBot, 350);
         } else {
           denyAccess((result && result.message) || "Este enlace ya fue utilizado o ha expirado. Solicita uno nuevo a Recursos Humanos.");
